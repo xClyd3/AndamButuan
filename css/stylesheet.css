@@ -1,0 +1,12 @@
+
+body{
+    background-color: aliceblue;
+}
+
+.cornertext{
+    width: 300px;
+    padding: 20px;
+    margin:10px auto;
+    background-color: brown;
+    border: 1px solid #ccc;
+}
