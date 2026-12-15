@@ -1,12 +1,687 @@
 
-body{
-    background-color: aliceblue;
+:root {
+  --color-primary: #0f2942;       /* Deep Navy */
+  --color-primary-dark: #091a2b;
+  --color-accent: #d9530f;        /* Alert Amber/Orange */
+  --color-accent-hover: #b84309;
+  --color-bg: #f8fafc;            /* Light Neutral Background */
+  --color-surface: #ffffff;       /* Card / Container Surface */
+  --color-text: #000;          /* Dark Charcoal Body Text */
+  --color-muted: #475569;         /* Secondary Text */
+  --color-border: #cbd5e1;        /* Subtle Border */
+  --color-before: #0284c7;        /* Info Blue for [BEFORE] */
+  --color-during: #dc2626;        /* Alert Red for [DURING] */
+  --color-after: #15803d;         /* Recovery Green for [AFTER] */
+  --font-main: "AP Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --max-width: 1200px;
+  --radius: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 41, 66, 0.08);
+  --shadow-md: 0 4px 12px rgba(15, 41, 66, 0.12);
 }
 
-.cornertext{
-    width: 300px;
-    padding: 20px;
-    margin:10px auto;
-    background-color: brown;
-    border: 1px solid #ccc;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 92%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/*Accessibility: Skip Link & Keyboard Focus States */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  padding: 0.75rem 1rem;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius);
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 3. Header, Navigation & Sticky Emergency Hotline Bar */
+.site-header {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  box-shadow: var(--shadow-md);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 0;
+  gap: 1rem;
+}
+
+.brand-link {
+  text-decoration: none;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nav-list a {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.9rem;
+  min-height: 44px;
+  border-radius: var(--radius);
+  transition: background-color 0.2s ease;
+}
+
+.nav-list a:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.nav-list a[aria-current="page"] {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.hotline-bar {
+  background-color: #991b1b;
+  color: #ffffff;
+  font-size: 0.88rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hotline-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  text-align: center;
+}
+
+/*Hero Section & Buttons */
+.hero {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 3rem 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #ffedd5;
+  color: #9a3412;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  margin: 0 0 0.75rem;
+}
+
+.hero-content h1 {
+  font-size: 2.35rem;
+  line-height: 1.2;
+  color: var(--color-primary);
+  margin: 0 0 1rem;
+}
+
+.hero-text {
+  font-size: 1.05rem;
+  color: var(--color-muted);
+  margin: 0 0 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  margin-top: 1rem;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.hero-figure {
+  margin: 0;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-figure img {
+  width: 100%;
+  min-height: 220px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.hero-figure figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/*Cards & Layout Grids */
+.hazards-overview {
+  padding: 3rem 0;
+}
+
+.hazards-overview h2,
+.page-header h1 {
+  font-size: 1.85rem;
+  color: var(--color-primary);
+  margin: 0 0 0.4rem;
+}
+
+.section-intro {
+  color: var(--color-muted);
+  margin: 0 0 1.75rem;
+}
+
+.card-grid.four-cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.hazard-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hazard-card img {
+  width: 56px;
+  height: 56px;
+  background-color: #e2e8f0;
+  border-radius: 6px;
+  margin-bottom: 0.85rem;
+  object-fit: contain;
+}
+
+.hazard-card h3 {
+  margin: 0 0 0.5rem;
+  color: var(--color-primary);
+  font-size: 1.2rem;
+}
+
+.hazard-card p {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+.card-link {
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+.quick-previews {
+  padding: 0 0 3.5rem;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.preview-box,
+.plan-card,
+.notice-box,
+.contact-form-wrapper {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.preview-box h2,
+.plan-card h2,
+.contact-form-wrapper h2 {
+  margin-top: 0;
+  color: var(--color-primary);
+  font-size: 1.35rem;
+}
+
+.preview-box ul,
+.preview-box ol,
+.plan-card ul,
+.plan-card ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.preview-box li,
+.plan-card li {
+  margin-bottom: 0.5rem;
+}
+
+/* 6. Inner Page Header & Before / During / After Safety Matrix */
+.page-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 2.25rem 0;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--color-muted);
+  max-width: 720px;
+}
+
+.anchor-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.anchor-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+
+.anchor-nav a:hover {
+  background-color: var(--color-accent);
+}
+
+.hazard-sections {
+  padding: 2.5rem 0 3.5rem;
+}
+
+.hazard-article {
+  margin-bottom: 2.75rem;
+  scroll-margin-top: 120px;
+}
+
+.hazard-article-header h2 {
+  color: var(--color-primary);
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.hazard-article-header p {
+  color: var(--color-muted);
+  margin: 0 0 1.15rem;
+}
+
+.matrix-grid.three-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.phase-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.phase-before {
+  border-top: 5px solid var(--color-before);
+}
+
+.phase-during {
+  border-top: 5px solid var(--color-during);
+}
+
+.phase-after {
+  border-top: 5px solid var(--color-after);
+}
+
+.phase-card h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1.15rem;
+  color: var(--color-primary);
+}
+
+.phase-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  margin-right: 0.35rem;
+  color: #ffffff;
+}
+
+.phase-before .phase-tag {
+  background-color: var(--color-before);
+}
+
+.phase-during .phase-tag {
+  background-color: var(--color-during);
+}
+
+.phase-after .phase-tag {
+  background-color: var(--color-after);
+}
+
+.phase-card ol {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.phase-card li {
+  margin-bottom: 0.6rem;
+}
+
+/* 7. Go-Bag Supply Table */
+.checklist-table-section {
+  padding: 2.5rem 0;
+}
+
+.checklist-table-section h2 {
+  color: var(--color-primary);
+  margin-top: 0;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.supply-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 640px;
+}
+
+.supply-table caption {
+  font-weight: 700;
+  color: var(--color-primary);
+  padding: 1rem;
+  text-align: left;
+  background-color: #f1f5f9;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.supply-table th,
+.supply-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.supply-table thead th {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.supply-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.family-plan-section {
+  padding: 0 0 3.5rem;
+}
+
+/* 8. Evacuation Protocol & Inquiry Form */
+.evacuation-content {
+  padding: 2.5rem 0 3.5rem;
+}
+
+.evac-info h2 {
+  color: var(--color-primary);
+  margin-top: 0;
+}
+
+.protocol-list {
+  padding-left: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.protocol-list li {
+  margin-bottom: 0.85rem;
+}
+
+.notice-box {
+  border-left: 5px solid var(--color-accent);
+}
+
+.notice-box h3 {
+  margin-top: 0;
+  color: var(--color-primary);
+}
+
+.small-note,
+.form-note {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--color-primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: var(--radius);
+}
+
+/* 9. Footer */
+.site-footer {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.footer-inner p {
+  margin: 0.35rem 0;
+  font-size: 0.92rem;
+}
+
+.disclaimer {
+  color: #cbd5e1;
+  font-size: 0.84rem;
+}
+
+/* 10. Responsive Breakpoints (Tablet 768px & Mobile 375px) */
+@media (max-width: 960px) {
+  .card-grid.four-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-grid,
+  .two-col-grid,
+  .matrix-grid.three-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h1 {
+    font-size: 1.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-grid.four-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-list {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .nav-list a,
+  .hero-actions .btn,
+  .inquiry-form .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hotline-inner {
+    font-size: 0.82rem;
+    justify-content: flex-start;
+    text-align: left;
+  }
 }
