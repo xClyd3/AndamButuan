@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Community evacuation protocols, sample assembly centers, and preparedness inquiry form.">
+  <title>Evacuation &amp; Contact | Andam Butuan DRRR Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="../index.html" class="brand-link">
+          <span class="brand-title">ANDAM BUTUAN</span>
+          <span class="brand-subtitle">Community DRRR Information Portal</span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="hazards.html">Hazard Guides</a></li>
+          <li><a href="checklist.html">Go-Bag Checklist</a></li>
+          <li><a href="evacuation-contact.html" aria-current="page">Evacuation &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="hotline-bar" role="region" aria-label="Emergency Hotlines">
+      <div class="container hotline-inner">
+        <strong>[EMERGENCY HOTLINES - SAMPLE/HYPOTHETICAL]:</strong>
+        <span>CDRRMO Butuan: (085) 342-XXXX</span> |
+        <span>BFP: 911</span> |
+        <span>PNP: (085) 342-XXXX</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <h1>Evacuation Guidelines &amp; Community Contact</h1>
+        <p>Know when to evacuate, what to expect at local evacuation centers, and how to submit preparedness inquiries.</p>
+      </div>
+    </section>
+
+    <section class="evacuation-content">
+      <div class="container two-col-grid">
+        <div class="evac-info">
+          <h2>Standard Evacuation Protocol</h2>
+          <ol class="protocol-list">
+            <li>
+              <strong>Pre-Emptive Evacuation:</strong> Leave early when heavy rains or typhoon warnings are announced, especially if you live near riverbanks or steep slopes.
+            </li>
+            <li>
+              <strong>Forced Evacuation:</strong> Comply immediately when barangay officials or rescue personnel order mandatory evacuation.
+            </li>
+            <li>
+              <strong>Registration at Center:</strong> Upon arriving at the evacuation center, register your household members with the camp manager for accurate headcount and relief allocation.
+            </li>
+            <li>
+              <strong>Health &amp; Sanitation:</strong> Follow hygiene rules, conserve water, and report any illness or injury to the medical desk immediately.
+            </li>
+          </ol>
+
+          <aside class="notice-box" aria-label="Sample Evacuation Centers">
+            <h3>Sample Community Assembly Centers (Hypothetical)</h3>
+            <ul>
+              <li><strong>Zone A (Ampayon Area):</strong> Barangay Ampayon Covered Court &amp; Elementary School</li>
+              <li><strong>Zone B (City Center):</strong> Butuan City Sports Complex Gymnasium</li>
+              <li><strong>Zone C (Riverside Barangays):</strong> Designated Multi-Purpose Evacuation Hall</li>
+            </ul>
+            <p class="small-note">*Note: Always verify official evacuation sites with your respective Barangay DRRM Committee.</p>
+          </aside>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h2>Community Preparedness Inquiry Form</h2>
+          <p class="form-note">Have questions about barangay drills or want to volunteer? Send an inquiry below. <em>(Static HTML frontend prototype &mdash; no personal data is transmitted or stored.)</em></p>
+
+          <form action="#" method="get" class="inquiry-form">
+            <div class="form-group">
+              <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="full-name" name="full_name" placeholder="e.g., Juan Dela Cruz" required>
+            </div>
+
+            <div class="form-group">
+              <label for="barangay">Barangay / Area <span aria-hidden="true">*</span></label>
+              <input type="text" id="barangay" name="barangay" placeholder="e.g., Brgy. Ampayon, Butuan City" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" placeholder="e.g., juan@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="topic">Inquiry Topic <span aria-hidden="true">*</span></label>
+              <select id="topic" name="topic" required>
+                <option value="">-- Select a Topic --</option>
+                <option value="evacuation">Evacuation Center Information</option>
+                <option value="gobag">Emergency Go-Bag &amp; Family Plan</option>
+                <option value="volunteer">Youth DRRR Volunteer Inquiry</option>
+                <option value="feedback">Website Feedback / Suggestion</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message or Question <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="4" placeholder="Write your preparedness question or feedback here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Andam Butuan</strong> &mdash; ITE 10 Introduction to Computing Final Group Project (Academic Year 2026&ndash;2027).</p>
+      <p class="disclaimer">Disclaimer: This website is a hypothetical academic prototype created for educational purposes.</p>
+    </div>
+  </footer>
+</body>
+</html>
