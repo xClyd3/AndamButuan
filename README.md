@@ -1,7 +1,7 @@
 # Andam Butuan — Community Disaster Readiness & Risk Reduction (DRRR) Portal
 
 ## Project Overview
-**Andam Butuan** is a responsive, accessible informational website built with pure HTML5 and CSS3 for **ITE 10 – Introduction to Computing** (Academic Year 2026–2027, First Semester, Caraga State University). It provides Butuan City residents, households, and students with centralized emergency hotlines, step-by-step hazard safety protocols (Before, During, After), a 72-hour Go-Bag checklist, and evacuation guidelines.
+**AndamButuan** is a responsive, accessible informational website built with pure HTML5 and CSS3 for **ITE 10 – Introduction to Computing** (Academic Year 2026–2027, First Semester, Caraga State University). It provides Butuan City residents, households, and students with centralized emergency hotlines, step-by-step hazard safety protocols (Before, During, After), a 72-hour Go-Bag checklist, and evacuation guidelines.
 
 ## Group Members & Roles
 - **Itom, Azriel G.** – Project Leader & Requirements Analyst
