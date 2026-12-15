@@ -34,7 +34,7 @@ andam-butuan-drrr/
 - External CSS3 (Custom Properties, Flexbox, CSS Grid, Media Queries)
 
 ## Live Website URL
-- `[Insert GitHub Pages URL after deployment]`
+- https://xclyd3.github.io/AndamButuan/
 
 ## Disclaimer & Acknowledgments
 - All emergency phone numbers, evacuation centers, and community scenarios are **hypothetical academic examples** created for ITE 10 coursework.
