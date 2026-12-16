@@ -6,9 +6,9 @@
 ## Group Members & Roles
 - **Itom, Azriel G.** – Project Leader & Requirements Analyst
 - **Naife, Kenjie Clyde** – HTML & Content Developer
-- **[Member 3 Name]** – CSS & UI/UX Developer
-- **[Member 4 Name]** – Responsive Design & Accessibility Developer
-- **[Member 5 Name]** – Testing & Documentation Lead
+- **Villamor, Antonio** – CSS & UI/UX Developer
+- **Decena, Benedict** – Responsive Design & Accessibility Developer
+- **Collao, Maja** – Testing & Documentation Lead
 
 ## Folder Structure
 ```text
